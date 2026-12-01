@@ -1,0 +1,1650 @@
+{
+  "run_id": "20261201T181155Z",
+  "revision": "4dcfdd370180347ac75f6ece07d76cac196e3da4",
+  "schema_arrow": {
+    "uid": "uint32",
+    "timestamp": "uint32",
+    "item_id": "uint32",
+    "is_organic": "uint8",
+    "played_ratio_pct": "uint16",
+    "track_length_seconds": "uint32",
+    "event_type": "dictionary<values=string, indices=uint32, ordered=0>"
+  },
+  "parquet_rows": 47790449,
+  "row_groups": 183,
+  "duckdb_version": "2.0.1",
+  "counts": {
+    "raw": 47790449,
+    "clean": 47790449,
+    "quarantine": 0,
+    "users": 10000,
+    "items": 934057
+  },
+  "events": [
+    {
+      "event_type": "dislike",
+      "rows": 107776,
+      "min_timestamp": 75,
+      "max_timestamp": 25999945
+    },
+    {
+      "event_type": "like",
+      "rows": 881456,
+      "min_timestamp": 80,
+      "max_timestamp": 25999970
+    },
+    {
+      "event_type": "listen",
+      "rows": 46467212,
+      "min_timestamp": 0,
+      "max_timestamp": 26000000
+    },
+    {
+      "event_type": "undislike",
+      "rows": 21033,
+      "min_timestamp": 15950,
+      "max_timestamp": 25993175
+    },
+    {
+      "event_type": "unlike",
+      "rows": 312972,
+      "min_timestamp": 250,
+      "max_timestamp": 25999945
+    }
+  ],
+  "ranges": {
+    "min_timestamp": 0,
+    "max_timestamp": 26000000,
+    "not_multiple_of_five": 0,
+    "min_ratio": 0,
+    "max_ratio": 159,
+    "ratio_above_100": 218145,
+    "ratio_exactly_50": 68887,
+    "zero_duration": 0
+  },
+  "nulls": {
+    "event_type": 0,
+    "is_organic": 0,
+    "item_id": 0,
+    "played_ratio_pct": 1323237,
+    "timestamp": 0,
+    "track_length_seconds": 1323237,
+    "uid": 0
+  },
+  "organic": [
+    {
+      "is_organic": 0,
+      "event_type": "dislike",
+      "rows": 51788
+    },
+    {
+      "is_organic": 1,
+      "event_type": "dislike",
+      "rows": 55988
+    },
+    {
+      "is_organic": 0,
+      "event_type": "like",
+      "rows": 379255
+    },
+    {
+      "is_organic": 1,
+      "event_type": "like",
+      "rows": 502201
+    },
+    {
+      "is_organic": 0,
+      "event_type": "listen",
+      "rows": 22463555
+    },
+    {
+      "is_organic": 1,
+      "event_type": "listen",
+      "rows": 24003657
+    },
+    {
+      "is_organic": 0,
+      "event_type": "undislike",
+      "rows": 2324
+    },
+    {
+      "is_organic": 1,
+      "event_type": "undislike",
+      "rows": 18709
+    },
+    {
+      "is_organic": 0,
+      "event_type": "unlike",
+      "rows": 16531
+    },
+    {
+      "is_organic": 1,
+      "event_type": "unlike",
+      "rows": 296441
+    }
+  ],
+  "quarantine_reasons": {
+    "missing_required": 0,
+    "invalid_organic": 0,
+    "invalid_event_type": 0,
+    "invalid_listen_parameters": 0,
+    "reaction_with_listen_parameters": 0
+  },
+  "duplicates": {
+    "duplicate_groups": 142104,
+    "extra_rows": 236230
+  },
+  "ambiguous_reactions": {
+    "pair_time_groups": 22656
+  },
+  "daily": [
+    {
+      "day_index": 0,
+      "rows": 117648,
+      "users": 2653
+    },
+    {
+      "day_index": 1,
+      "rows": 109102,
+      "users": 2421
+    },
+    {
+      "day_index": 2,
+      "rows": 97376,
+      "users": 2320
+    },
+    {
+      "day_index": 3,
+      "rows": 110239,
+      "users": 2591
+    },
+    {
+      "day_index": 4,
+      "rows": 111368,
+      "users": 2646
+    },
+    {
+      "day_index": 5,
+      "rows": 112255,
+      "users": 2628
+    },
+    {
+      "day_index": 6,
+      "rows": 115776,
+      "users": 2638
+    },
+    {
+      "day_index": 7,
+      "rows": 124885,
+      "users": 2721
+    },
+    {
+      "day_index": 8,
+      "rows": 110181,
+      "users": 2511
+    },
+    {
+      "day_index": 9,
+      "rows": 98131,
+      "users": 2385
+    },
+    {
+      "day_index": 10,
+      "rows": 112740,
+      "users": 2654
+    },
+    {
+      "day_index": 11,
+      "rows": 117161,
+      "users": 2735
+    },
+    {
+      "day_index": 12,
+      "rows": 119688,
+      "users": 2733
+    },
+    {
+      "day_index": 13,
+      "rows": 122832,
+      "users": 2767
+    },
+    {
+      "day_index": 14,
+      "rows": 128045,
+      "users": 2812
+    },
+    {
+      "day_index": 15,
+      "rows": 116541,
+      "users": 2636
+    },
+    {
+      "day_index": 16,
+      "rows": 101082,
+      "users": 2472
+    },
+    {
+      "day_index": 17,
+      "rows": 121227,
+      "users": 2703
+    },
+    {
+      "day_index": 18,
+      "rows": 113393,
+      "users": 2767
+    },
+    {
+      "day_index": 19,
+      "rows": 121216,
+      "users": 2776
+    },
+    {
+      "day_index": 20,
+      "rows": 126201,
+      "users": 2821
+    },
+    {
+      "day_index": 21,
+      "rows": 134019,
+      "users": 2954
+    },
+    {
+      "day_index": 22,
+      "rows": 115350,
+      "users": 2656
+    },
+    {
+      "day_index": 23,
+      "rows": 102567,
+      "users": 2495
+    },
+    {
+      "day_index": 24,
+      "rows": 114423,
+      "users": 2709
+    },
+    {
+      "day_index": 25,
+      "rows": 117481,
+      "users": 2743
+    },
+    {
+      "day_index": 26,
+      "rows": 118891,
+      "users": 2768
+    },
+    {
+      "day_index": 27,
+      "rows": 124239,
+      "users": 2876
+    },
+    {
+      "day_index": 28,
+      "rows": 131700,
+      "users": 2918
+    },
+    {
+      "day_index": 29,
+      "rows": 111631,
+      "users": 2682
+    },
+    {
+      "day_index": 30,
+      "rows": 103370,
+      "users": 2556
+    },
+    {
+      "day_index": 31,
+      "rows": 120151,
+      "users": 2777
+    },
+    {
+      "day_index": 32,
+      "rows": 120526,
+      "users": 2808
+    },
+    {
+      "day_index": 33,
+      "rows": 120312,
+      "users": 2816
+    },
+    {
+      "day_index": 34,
+      "rows": 118646,
+      "users": 2843
+    },
+    {
+      "day_index": 35,
+      "rows": 125110,
+      "users": 2902
+    },
+    {
+      "day_index": 36,
+      "rows": 134359,
+      "users": 2875
+    },
+    {
+      "day_index": 37,
+      "rows": 116181,
+      "users": 2663
+    },
+    {
+      "day_index": 38,
+      "rows": 116676,
+      "users": 2659
+    },
+    {
+      "day_index": 39,
+      "rows": 100160,
+      "users": 2545
+    },
+    {
+      "day_index": 40,
+      "rows": 114922,
+      "users": 2748
+    },
+    {
+      "day_index": 41,
+      "rows": 121657,
+      "users": 2805
+    },
+    {
+      "day_index": 42,
+      "rows": 132480,
+      "users": 2955
+    },
+    {
+      "day_index": 43,
+      "rows": 119160,
+      "users": 2774
+    },
+    {
+      "day_index": 44,
+      "rows": 107488,
+      "users": 2668
+    },
+    {
+      "day_index": 45,
+      "rows": 127192,
+      "users": 2930
+    },
+    {
+      "day_index": 46,
+      "rows": 126751,
+      "users": 2950
+    },
+    {
+      "day_index": 47,
+      "rows": 128369,
+      "users": 2965
+    },
+    {
+      "day_index": 48,
+      "rows": 134456,
+      "users": 3009
+    },
+    {
+      "day_index": 49,
+      "rows": 140557,
+      "users": 3099
+    },
+    {
+      "day_index": 50,
+      "rows": 129926,
+      "users": 2904
+    },
+    {
+      "day_index": 51,
+      "rows": 117189,
+      "users": 2758
+    },
+    {
+      "day_index": 52,
+      "rows": 114392,
+      "users": 2683
+    },
+    {
+      "day_index": 53,
+      "rows": 122478,
+      "users": 2842
+    },
+    {
+      "day_index": 54,
+      "rows": 126043,
+      "users": 2919
+    },
+    {
+      "day_index": 55,
+      "rows": 127911,
+      "users": 2988
+    },
+    {
+      "day_index": 56,
+      "rows": 140175,
+      "users": 3076
+    },
+    {
+      "day_index": 57,
+      "rows": 130363,
+      "users": 2916
+    },
+    {
+      "day_index": 58,
+      "rows": 112925,
+      "users": 2735
+    },
+    {
+      "day_index": 59,
+      "rows": 126917,
+      "users": 2945
+    },
+    {
+      "day_index": 60,
+      "rows": 134829,
+      "users": 3056
+    },
+    {
+      "day_index": 61,
+      "rows": 134518,
+      "users": 3022
+    },
+    {
+      "day_index": 62,
+      "rows": 140302,
+      "users": 3059
+    },
+    {
+      "day_index": 63,
+      "rows": 147746,
+      "users": 3237
+    },
+    {
+      "day_index": 64,
+      "rows": 135733,
+      "users": 2980
+    },
+    {
+      "day_index": 65,
+      "rows": 115715,
+      "users": 2763
+    },
+    {
+      "day_index": 66,
+      "rows": 128210,
+      "users": 3031
+    },
+    {
+      "day_index": 67,
+      "rows": 132304,
+      "users": 3046
+    },
+    {
+      "day_index": 68,
+      "rows": 130438,
+      "users": 3085
+    },
+    {
+      "day_index": 69,
+      "rows": 137607,
+      "users": 3138
+    },
+    {
+      "day_index": 70,
+      "rows": 150513,
+      "users": 3264
+    },
+    {
+      "day_index": 71,
+      "rows": 133155,
+      "users": 2975
+    },
+    {
+      "day_index": 72,
+      "rows": 117997,
+      "users": 2872
+    },
+    {
+      "day_index": 73,
+      "rows": 118837,
+      "users": 3075
+    },
+    {
+      "day_index": 74,
+      "rows": 136791,
+      "users": 3225
+    },
+    {
+      "day_index": 75,
+      "rows": 134789,
+      "users": 3184
+    },
+    {
+      "day_index": 76,
+      "rows": 142720,
+      "users": 3280
+    },
+    {
+      "day_index": 77,
+      "rows": 152648,
+      "users": 3361
+    },
+    {
+      "day_index": 78,
+      "rows": 139095,
+      "users": 3062
+    },
+    {
+      "day_index": 79,
+      "rows": 115174,
+      "users": 2882
+    },
+    {
+      "day_index": 80,
+      "rows": 137900,
+      "users": 3173
+    },
+    {
+      "day_index": 81,
+      "rows": 140270,
+      "users": 3208
+    },
+    {
+      "day_index": 82,
+      "rows": 137256,
+      "users": 3207
+    },
+    {
+      "day_index": 83,
+      "rows": 145922,
+      "users": 3236
+    },
+    {
+      "day_index": 84,
+      "rows": 160234,
+      "users": 3429
+    },
+    {
+      "day_index": 85,
+      "rows": 143881,
+      "users": 3134
+    },
+    {
+      "day_index": 86,
+      "rows": 128619,
+      "users": 2982
+    },
+    {
+      "day_index": 87,
+      "rows": 140430,
+      "users": 3257
+    },
+    {
+      "day_index": 88,
+      "rows": 144963,
+      "users": 3270
+    },
+    {
+      "day_index": 89,
+      "rows": 141431,
+      "users": 3324
+    },
+    {
+      "day_index": 90,
+      "rows": 146480,
+      "users": 3358
+    },
+    {
+      "day_index": 91,
+      "rows": 162253,
+      "users": 3431
+    },
+    {
+      "day_index": 92,
+      "rows": 141830,
+      "users": 3243
+    },
+    {
+      "day_index": 93,
+      "rows": 126656,
+      "users": 2995
+    },
+    {
+      "day_index": 94,
+      "rows": 140127,
+      "users": 3229
+    },
+    {
+      "day_index": 95,
+      "rows": 139415,
+      "users": 3262
+    },
+    {
+      "day_index": 96,
+      "rows": 138284,
+      "users": 3273
+    },
+    {
+      "day_index": 97,
+      "rows": 147854,
+      "users": 3296
+    },
+    {
+      "day_index": 98,
+      "rows": 155404,
+      "users": 3491
+    },
+    {
+      "day_index": 99,
+      "rows": 143101,
+      "users": 3186
+    },
+    {
+      "day_index": 100,
+      "rows": 120152,
+      "users": 3006
+    },
+    {
+      "day_index": 101,
+      "rows": 141918,
+      "users": 3283
+    },
+    {
+      "day_index": 102,
+      "rows": 142116,
+      "users": 3349
+    },
+    {
+      "day_index": 103,
+      "rows": 143650,
+      "users": 3358
+    },
+    {
+      "day_index": 104,
+      "rows": 149587,
+      "users": 3429
+    },
+    {
+      "day_index": 105,
+      "rows": 169916,
+      "users": 3541
+    },
+    {
+      "day_index": 106,
+      "rows": 142448,
+      "users": 3189
+    },
+    {
+      "day_index": 107,
+      "rows": 127887,
+      "users": 2950
+    },
+    {
+      "day_index": 108,
+      "rows": 136943,
+      "users": 3059
+    },
+    {
+      "day_index": 109,
+      "rows": 136462,
+      "users": 3151
+    },
+    {
+      "day_index": 110,
+      "rows": 143150,
+      "users": 3159
+    },
+    {
+      "day_index": 111,
+      "rows": 137001,
+      "users": 3198
+    },
+    {
+      "day_index": 112,
+      "rows": 152655,
+      "users": 3235
+    },
+    {
+      "day_index": 113,
+      "rows": 135985,
+      "users": 3036
+    },
+    {
+      "day_index": 114,
+      "rows": 122299,
+      "users": 2955
+    },
+    {
+      "day_index": 115,
+      "rows": 126134,
+      "users": 2974
+    },
+    {
+      "day_index": 116,
+      "rows": 146482,
+      "users": 3287
+    },
+    {
+      "day_index": 117,
+      "rows": 151035,
+      "users": 3422
+    },
+    {
+      "day_index": 118,
+      "rows": 149597,
+      "users": 3458
+    },
+    {
+      "day_index": 119,
+      "rows": 162400,
+      "users": 3659
+    },
+    {
+      "day_index": 120,
+      "rows": 148664,
+      "users": 3298
+    },
+    {
+      "day_index": 121,
+      "rows": 133235,
+      "users": 3040
+    },
+    {
+      "day_index": 122,
+      "rows": 153959,
+      "users": 3449
+    },
+    {
+      "day_index": 123,
+      "rows": 147165,
+      "users": 3457
+    },
+    {
+      "day_index": 124,
+      "rows": 149953,
+      "users": 3542
+    },
+    {
+      "day_index": 125,
+      "rows": 153701,
+      "users": 3524
+    },
+    {
+      "day_index": 126,
+      "rows": 158220,
+      "users": 3567
+    },
+    {
+      "day_index": 127,
+      "rows": 144406,
+      "users": 3317
+    },
+    {
+      "day_index": 128,
+      "rows": 128388,
+      "users": 3128
+    },
+    {
+      "day_index": 129,
+      "rows": 153883,
+      "users": 3432
+    },
+    {
+      "day_index": 130,
+      "rows": 159508,
+      "users": 3502
+    },
+    {
+      "day_index": 131,
+      "rows": 156667,
+      "users": 3542
+    },
+    {
+      "day_index": 132,
+      "rows": 160741,
+      "users": 3579
+    },
+    {
+      "day_index": 133,
+      "rows": 170202,
+      "users": 3679
+    },
+    {
+      "day_index": 134,
+      "rows": 145348,
+      "users": 3300
+    },
+    {
+      "day_index": 135,
+      "rows": 132151,
+      "users": 3139
+    },
+    {
+      "day_index": 136,
+      "rows": 152515,
+      "users": 3476
+    },
+    {
+      "day_index": 137,
+      "rows": 151037,
+      "users": 3460
+    },
+    {
+      "day_index": 138,
+      "rows": 156303,
+      "users": 3549
+    },
+    {
+      "day_index": 139,
+      "rows": 157468,
+      "users": 3550
+    },
+    {
+      "day_index": 140,
+      "rows": 173674,
+      "users": 3734
+    },
+    {
+      "day_index": 141,
+      "rows": 155846,
+      "users": 3378
+    },
+    {
+      "day_index": 142,
+      "rows": 131439,
+      "users": 3175
+    },
+    {
+      "day_index": 143,
+      "rows": 149738,
+      "users": 3490
+    },
+    {
+      "day_index": 144,
+      "rows": 156878,
+      "users": 3523
+    },
+    {
+      "day_index": 145,
+      "rows": 154351,
+      "users": 3554
+    },
+    {
+      "day_index": 146,
+      "rows": 157225,
+      "users": 3570
+    },
+    {
+      "day_index": 147,
+      "rows": 169782,
+      "users": 3701
+    },
+    {
+      "day_index": 148,
+      "rows": 157721,
+      "users": 3340
+    },
+    {
+      "day_index": 149,
+      "rows": 142034,
+      "users": 3124
+    },
+    {
+      "day_index": 150,
+      "rows": 149373,
+      "users": 3255
+    },
+    {
+      "day_index": 151,
+      "rows": 150244,
+      "users": 3446
+    },
+    {
+      "day_index": 152,
+      "rows": 153795,
+      "users": 3467
+    },
+    {
+      "day_index": 153,
+      "rows": 152586,
+      "users": 3507
+    },
+    {
+      "day_index": 154,
+      "rows": 171328,
+      "users": 3567
+    },
+    {
+      "day_index": 155,
+      "rows": 150784,
+      "users": 3385
+    },
+    {
+      "day_index": 156,
+      "rows": 132451,
+      "users": 3114
+    },
+    {
+      "day_index": 157,
+      "rows": 147517,
+      "users": 3411
+    },
+    {
+      "day_index": 158,
+      "rows": 151663,
+      "users": 3490
+    },
+    {
+      "day_index": 159,
+      "rows": 155983,
+      "users": 3483
+    },
+    {
+      "day_index": 160,
+      "rows": 155267,
+      "users": 3520
+    },
+    {
+      "day_index": 161,
+      "rows": 162618,
+      "users": 3576
+    },
+    {
+      "day_index": 162,
+      "rows": 154368,
+      "users": 3357
+    },
+    {
+      "day_index": 163,
+      "rows": 134305,
+      "users": 3196
+    },
+    {
+      "day_index": 164,
+      "rows": 150632,
+      "users": 3476
+    },
+    {
+      "day_index": 165,
+      "rows": 156642,
+      "users": 3516
+    },
+    {
+      "day_index": 166,
+      "rows": 162012,
+      "users": 3516
+    },
+    {
+      "day_index": 167,
+      "rows": 160806,
+      "users": 3590
+    },
+    {
+      "day_index": 168,
+      "rows": 174101,
+      "users": 3705
+    },
+    {
+      "day_index": 169,
+      "rows": 157469,
+      "users": 3342
+    },
+    {
+      "day_index": 170,
+      "rows": 138664,
+      "users": 3135
+    },
+    {
+      "day_index": 171,
+      "rows": 156536,
+      "users": 3511
+    },
+    {
+      "day_index": 172,
+      "rows": 153267,
+      "users": 3559
+    },
+    {
+      "day_index": 173,
+      "rows": 157225,
+      "users": 3485
+    },
+    {
+      "day_index": 174,
+      "rows": 156884,
+      "users": 3591
+    },
+    {
+      "day_index": 175,
+      "rows": 165427,
+      "users": 3680
+    },
+    {
+      "day_index": 176,
+      "rows": 154701,
+      "users": 3415
+    },
+    {
+      "day_index": 177,
+      "rows": 145330,
+      "users": 3272
+    },
+    {
+      "day_index": 178,
+      "rows": 159025,
+      "users": 3564
+    },
+    {
+      "day_index": 179,
+      "rows": 162657,
+      "users": 3635
+    },
+    {
+      "day_index": 180,
+      "rows": 159805,
+      "users": 3549
+    },
+    {
+      "day_index": 181,
+      "rows": 161733,
+      "users": 3688
+    },
+    {
+      "day_index": 182,
+      "rows": 180203,
+      "users": 3785
+    },
+    {
+      "day_index": 183,
+      "rows": 161042,
+      "users": 3464
+    },
+    {
+      "day_index": 184,
+      "rows": 144139,
+      "users": 3311
+    },
+    {
+      "day_index": 185,
+      "rows": 154328,
+      "users": 3555
+    },
+    {
+      "day_index": 186,
+      "rows": 150710,
+      "users": 3574
+    },
+    {
+      "day_index": 187,
+      "rows": 156594,
+      "users": 3609
+    },
+    {
+      "day_index": 188,
+      "rows": 170754,
+      "users": 3668
+    },
+    {
+      "day_index": 189,
+      "rows": 175516,
+      "users": 3719
+    },
+    {
+      "day_index": 190,
+      "rows": 159174,
+      "users": 3440
+    },
+    {
+      "day_index": 191,
+      "rows": 146571,
+      "users": 3310
+    },
+    {
+      "day_index": 192,
+      "rows": 157315,
+      "users": 3586
+    },
+    {
+      "day_index": 193,
+      "rows": 160967,
+      "users": 3668
+    },
+    {
+      "day_index": 194,
+      "rows": 165004,
+      "users": 3678
+    },
+    {
+      "day_index": 195,
+      "rows": 170860,
+      "users": 3712
+    },
+    {
+      "day_index": 196,
+      "rows": 175046,
+      "users": 3784
+    },
+    {
+      "day_index": 197,
+      "rows": 158827,
+      "users": 3499
+    },
+    {
+      "day_index": 198,
+      "rows": 148260,
+      "users": 3353
+    },
+    {
+      "day_index": 199,
+      "rows": 162006,
+      "users": 3611
+    },
+    {
+      "day_index": 200,
+      "rows": 164372,
+      "users": 3699
+    },
+    {
+      "day_index": 201,
+      "rows": 167924,
+      "users": 3718
+    },
+    {
+      "day_index": 202,
+      "rows": 168310,
+      "users": 3777
+    },
+    {
+      "day_index": 203,
+      "rows": 179526,
+      "users": 3850
+    },
+    {
+      "day_index": 204,
+      "rows": 162892,
+      "users": 3522
+    },
+    {
+      "day_index": 205,
+      "rows": 148178,
+      "users": 3403
+    },
+    {
+      "day_index": 206,
+      "rows": 161400,
+      "users": 3690
+    },
+    {
+      "day_index": 207,
+      "rows": 171299,
+      "users": 3763
+    },
+    {
+      "day_index": 208,
+      "rows": 166219,
+      "users": 3761
+    },
+    {
+      "day_index": 209,
+      "rows": 173151,
+      "users": 3830
+    },
+    {
+      "day_index": 210,
+      "rows": 192643,
+      "users": 3996
+    },
+    {
+      "day_index": 211,
+      "rows": 174086,
+      "users": 3694
+    },
+    {
+      "day_index": 212,
+      "rows": 166982,
+      "users": 3584
+    },
+    {
+      "day_index": 213,
+      "rows": 173639,
+      "users": 3839
+    },
+    {
+      "day_index": 214,
+      "rows": 173827,
+      "users": 3923
+    },
+    {
+      "day_index": 215,
+      "rows": 176889,
+      "users": 3942
+    },
+    {
+      "day_index": 216,
+      "rows": 180635,
+      "users": 3971
+    },
+    {
+      "day_index": 217,
+      "rows": 192336,
+      "users": 4124
+    },
+    {
+      "day_index": 218,
+      "rows": 180647,
+      "users": 3756
+    },
+    {
+      "day_index": 219,
+      "rows": 164057,
+      "users": 3626
+    },
+    {
+      "day_index": 220,
+      "rows": 176095,
+      "users": 3947
+    },
+    {
+      "day_index": 221,
+      "rows": 185960,
+      "users": 3997
+    },
+    {
+      "day_index": 222,
+      "rows": 179157,
+      "users": 4061
+    },
+    {
+      "day_index": 223,
+      "rows": 184051,
+      "users": 4088
+    },
+    {
+      "day_index": 224,
+      "rows": 201664,
+      "users": 4243
+    },
+    {
+      "day_index": 225,
+      "rows": 180651,
+      "users": 3872
+    },
+    {
+      "day_index": 226,
+      "rows": 168694,
+      "users": 3757
+    },
+    {
+      "day_index": 227,
+      "rows": 184440,
+      "users": 4107
+    },
+    {
+      "day_index": 228,
+      "rows": 189651,
+      "users": 4137
+    },
+    {
+      "day_index": 229,
+      "rows": 180180,
+      "users": 4109
+    },
+    {
+      "day_index": 230,
+      "rows": 181551,
+      "users": 4228
+    },
+    {
+      "day_index": 231,
+      "rows": 211328,
+      "users": 4446
+    },
+    {
+      "day_index": 232,
+      "rows": 179582,
+      "users": 4052
+    },
+    {
+      "day_index": 233,
+      "rows": 164312,
+      "users": 3849
+    },
+    {
+      "day_index": 234,
+      "rows": 182022,
+      "users": 4178
+    },
+    {
+      "day_index": 235,
+      "rows": 190233,
+      "users": 4257
+    },
+    {
+      "day_index": 236,
+      "rows": 187721,
+      "users": 4266
+    },
+    {
+      "day_index": 237,
+      "rows": 188737,
+      "users": 4366
+    },
+    {
+      "day_index": 238,
+      "rows": 207324,
+      "users": 4484
+    },
+    {
+      "day_index": 239,
+      "rows": 201709,
+      "users": 4205
+    },
+    {
+      "day_index": 240,
+      "rows": 171373,
+      "users": 3888
+    },
+    {
+      "day_index": 241,
+      "rows": 196882,
+      "users": 4300
+    },
+    {
+      "day_index": 242,
+      "rows": 194122,
+      "users": 4370
+    },
+    {
+      "day_index": 243,
+      "rows": 197255,
+      "users": 4360
+    },
+    {
+      "day_index": 244,
+      "rows": 201648,
+      "users": 4403
+    },
+    {
+      "day_index": 245,
+      "rows": 217170,
+      "users": 4603
+    },
+    {
+      "day_index": 246,
+      "rows": 193031,
+      "users": 4184
+    },
+    {
+      "day_index": 247,
+      "rows": 169867,
+      "users": 3983
+    },
+    {
+      "day_index": 248,
+      "rows": 190991,
+      "users": 4349
+    },
+    {
+      "day_index": 249,
+      "rows": 194607,
+      "users": 4384
+    },
+    {
+      "day_index": 250,
+      "rows": 196660,
+      "users": 4422
+    },
+    {
+      "day_index": 251,
+      "rows": 205784,
+      "users": 4518
+    },
+    {
+      "day_index": 252,
+      "rows": 216668,
+      "users": 4701
+    },
+    {
+      "day_index": 253,
+      "rows": 194866,
+      "users": 4326
+    },
+    {
+      "day_index": 254,
+      "rows": 172535,
+      "users": 4056
+    },
+    {
+      "day_index": 255,
+      "rows": 200295,
+      "users": 4468
+    },
+    {
+      "day_index": 256,
+      "rows": 195782,
+      "users": 4507
+    },
+    {
+      "day_index": 257,
+      "rows": 200668,
+      "users": 4574
+    },
+    {
+      "day_index": 258,
+      "rows": 201392,
+      "users": 4574
+    },
+    {
+      "day_index": 259,
+      "rows": 217122,
+      "users": 4725
+    },
+    {
+      "day_index": 260,
+      "rows": 208351,
+      "users": 4433
+    },
+    {
+      "day_index": 261,
+      "rows": 182682,
+      "users": 4136
+    },
+    {
+      "day_index": 262,
+      "rows": 201447,
+      "users": 4554
+    },
+    {
+      "day_index": 263,
+      "rows": 207827,
+      "users": 4581
+    },
+    {
+      "day_index": 264,
+      "rows": 210340,
+      "users": 4639
+    },
+    {
+      "day_index": 265,
+      "rows": 209095,
+      "users": 4672
+    },
+    {
+      "day_index": 266,
+      "rows": 221591,
+      "users": 4823
+    },
+    {
+      "day_index": 267,
+      "rows": 211309,
+      "users": 4521
+    },
+    {
+      "day_index": 268,
+      "rows": 191793,
+      "users": 4233
+    },
+    {
+      "day_index": 269,
+      "rows": 202802,
+      "users": 4676
+    },
+    {
+      "day_index": 270,
+      "rows": 212017,
+      "users": 4703
+    },
+    {
+      "day_index": 271,
+      "rows": 208888,
+      "users": 4667
+    },
+    {
+      "day_index": 272,
+      "rows": 211003,
+      "users": 4868
+    },
+    {
+      "day_index": 273,
+      "rows": 228129,
+      "users": 4904
+    },
+    {
+      "day_index": 274,
+      "rows": 214462,
+      "users": 4612
+    },
+    {
+      "day_index": 275,
+      "rows": 185858,
+      "users": 4284
+    },
+    {
+      "day_index": 276,
+      "rows": 203571,
+      "users": 4720
+    },
+    {
+      "day_index": 277,
+      "rows": 211200,
+      "users": 4787
+    },
+    {
+      "day_index": 278,
+      "rows": 209130,
+      "users": 4824
+    },
+    {
+      "day_index": 279,
+      "rows": 215949,
+      "users": 4891
+    },
+    {
+      "day_index": 280,
+      "rows": 233877,
+      "users": 5029
+    },
+    {
+      "day_index": 281,
+      "rows": 222029,
+      "users": 4746
+    },
+    {
+      "day_index": 282,
+      "rows": 193154,
+      "users": 4471
+    },
+    {
+      "day_index": 283,
+      "rows": 215320,
+      "users": 4901
+    },
+    {
+      "day_index": 284,
+      "rows": 215473,
+      "users": 4999
+    },
+    {
+      "day_index": 285,
+      "rows": 227879,
+      "users": 5046
+    },
+    {
+      "day_index": 286,
+      "rows": 229731,
+      "users": 5042
+    },
+    {
+      "day_index": 287,
+      "rows": 243672,
+      "users": 5386
+    },
+    {
+      "day_index": 288,
+      "rows": 225161,
+      "users": 4920
+    },
+    {
+      "day_index": 289,
+      "rows": 204541,
+      "users": 4595
+    },
+    {
+      "day_index": 290,
+      "rows": 211068,
+      "users": 4889
+    },
+    {
+      "day_index": 291,
+      "rows": 218004,
+      "users": 4931
+    },
+    {
+      "day_index": 292,
+      "rows": 232272,
+      "users": 4998
+    },
+    {
+      "day_index": 293,
+      "rows": 218003,
+      "users": 4798
+    },
+    {
+      "day_index": 294,
+      "rows": 215669,
+      "users": 4779
+    },
+    {
+      "day_index": 295,
+      "rows": 206777,
+      "users": 4584
+    },
+    {
+      "day_index": 296,
+      "rows": 190699,
+      "users": 4482
+    },
+    {
+      "day_index": 297,
+      "rows": 220459,
+      "users": 4931
+    },
+    {
+      "day_index": 298,
+      "rows": 222553,
+      "users": 5013
+    },
+    {
+      "day_index": 299,
+      "rows": 222987,
+      "users": 5083
+    },
+    {
+      "day_index": 300,
+      "rows": 232691,
+      "users": 4995
+    }
+  ],
+  "referential_integrity": {
+    "orphan_events": 0
+  }
+}

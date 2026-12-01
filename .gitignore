@@ -1,0 +1,11 @@
+.venv/
+data/raw/
+data/*.duckdb*
+data/tmp/
+__pycache__/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key

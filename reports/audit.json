@@ -1,0 +1,22 @@
+[
+  [
+    {
+      "zero_ratio_listens": 3461280,
+      "qualified_listens": 29370391,
+      "min_track_seconds": 5,
+      "max_track_seconds": 2495
+    }
+  ],
+  [
+    {
+      "ordering_violations": 0
+    }
+  ],
+  [
+    {
+      "first_row": 0,
+      "last_row": 47790448,
+      "rows": 47790449
+    }
+  ]
+]
