@@ -50,3 +50,14 @@ assert rows[1][4:6]==(0,False)
 assert rows[8][0]==6 and rows[9][0]==5
 assert run.interval([(0,0)])==(None,None)
 print('OK: qualification, duration span, four reaction types, ties, windows, zero future and denominator')
+
+# Mutating only F must leave every historical feature identical.
+db.execute('CREATE TEMP TABLE snapshot AS SELECT * FROM pair_features')
+add(1,C,'like')
+add(1,C+1)
+run.features()
+assert run.query('SELECT * FROM snapshot EXCEPT ALL SELECT * FROM pair_features')==[]
+assert run.query('SELECT * FROM pair_features EXCEPT ALL SELECT * FROM snapshot')==[]
+run.outcomes()
+assert run.query('SELECT hidden,fq,fl FROM v WHERE item_id=1')==[(True,1,True)]
+print('OK: future-only mutations affect outcomes and preserve the entire historical feature table')

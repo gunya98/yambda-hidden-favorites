@@ -85,13 +85,17 @@ def validate():
 
 
 def matching(control):
+    label = ("CASE WHEN regular AND NOT like0 AND last_dislike IS NULL AND last_undislike IS NULL "
+             "THEN 'liked_history' ELSE cohort END") if control=='liked_history' else 'cohort'
+    for view, source in [('match_history','pair_features'),('match_validation','v')]:
+        CON.execute(f'CREATE OR REPLACE TEMP VIEW {view} AS SELECT * REPLACE ({label} AS cohort) FROM {source}')
     # Exact uid keeps a candidate and its controls in one bootstrap cluster.
     # Quartiles use historical pair-weighted features only. Equal values stay together.
-    columns = ['user_q','popularity'] + (['q'] if control=='liked' else [])
+    columns = ['user_q','popularity'] + (['q'] if control in ('liked','liked_history') else [])
     strata = ['uid']
     bounds = []
     for col in columns:
-        cuts=query(f"SELECT quantile_disc({col},[.25,.5,.75]) FROM pair_features WHERE active AND cohort IN ('hidden','{control}')")[0][0]
+        cuts=query(f"SELECT quantile_disc({col},[.25,.5,.75]) FROM match_history WHERE active AND cohort IN ('hidden','{control}')")[0][0]
         strata.append('('+'+'.join(f'({col}>{v})::INT' for v in cuts)+')')
         bounds.append(f'{col}={cuts}')
     partition=','.join(strata)
@@ -99,7 +103,7 @@ def matching(control):
       dense_rank() OVER (ORDER BY {partition}) AS stratum,
       row_number() OVER (PARTITION BY {partition},cohort ORDER BY hash(42,uid,item_id),item_id) AS rn,
       count_if(cohort='hidden') OVER (PARTITION BY {partition}) AS nh
-      FROM pair_features WHERE active AND cohort IN ('hidden','{control}')""")
+      FROM match_history WHERE active AND cohort IN ('hidden','{control}')""")
     CON.execute("""CREATE OR REPLACE TEMP TABLE links AS SELECT h.uid,h.item_id,c.item_id AS control_item
       FROM ranks c JOIN ranks h ON h.stratum=c.stratum AND h.cohort='hidden'
         AND h.rn=1+(c.rn-1)%nullif(c.nh,0)
@@ -112,7 +116,7 @@ def matching(control):
        FROM links l JOIN v h USING(uid,item_id) JOIN v c ON c.uid=l.uid AND c.item_id=l.control_item
        GROUP BY l.uid,l.item_id""")
     n,k,users=query('SELECT count(*),sum(k),count(DISTINCT uid) FROM matched')[0]
-    nh,nc=query(f"SELECT count_if(cohort='hidden'),count_if(cohort='{control}') FROM v")[0]
+    nh,nc=query(f"SELECT count_if(cohort='hidden'),count_if(cohort='{control}') FROM match_validation")[0]
     for metric,h,c in [('return','hr','cr'),('sustained','hs','cs')]:
         rows=query(f'SELECT sum({h}),count(*),sum({c}),count(*) FROM matched GROUP BY uid ORDER BY uid')
         a,b,x,y=map(sum,zip(*rows))
@@ -123,13 +127,13 @@ def matching(control):
         expr='fq>0' if metric=='return' else 'fd>=2'
         rows=query(f"""SELECT count_if(cohort='hidden' AND {expr}),count_if(cohort='hidden'),
              count_if(cohort='{control}' AND {expr}),count_if(cohort='{control}')
-             FROM v WHERE cohort IN ('hidden','{control}') GROUP BY uid ORDER BY uid""")
+             FROM match_validation WHERE cohort IN ('hidden','{control}') GROUP BY uid ORDER BY uid""")
         a,b,x,y=map(sum,zip(*rows))
         lo,hi=interval(rows)
         record('raw_effect',control=control,metric=metric,hidden_n=a,hidden_d=b,control_n=x,control_d=y,
                delta=a/b-x/y,relative=(a/b)/(x/y) if x else None,lo95=lo,hi95=hi)
     for feat,h,c in [('popularity','hp','cp'),('q','hq','cq'),('user_q','hu','cu')]:
-        ab=query(f"SELECT avg({feat}) FILTER(WHERE cohort='hidden'),avg({feat}) FILTER(WHERE cohort='{control}') FROM v")[0]
+        ab=query(f"SELECT avg({feat}) FILTER(WHERE cohort='hidden'),avg({feat}) FILTER(WHERE cohort='{control}') FROM match_validation")[0]
         cd=query(f'SELECT avg({h}),avg({c}) FROM matched')[0]
         record('balance',control=control,feature=feat,raw_hidden=ab[0],raw_control=ab[1],matched_hidden=cd[0],matched_control=cd[1])
     if day==CFG['primary_cutoff_day']:
@@ -185,7 +189,7 @@ def main():
         summarize_kpis()
         validate()
         describe()
-        for control in ('liked','repeat'):
+        for control in ('liked','repeat','liked_history'):
             matching(control)
         if day!=CFG['primary_cutoff_day']:
             continue

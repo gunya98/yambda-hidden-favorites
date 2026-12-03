@@ -50,7 +50,7 @@ actual=db.execute((HERE/'reconcile.sql').read_text()).fetchone()
 k={r['metric']:r for r in rows('kpi')}
 reference=tuple(int(k[metric][field]) for metric in ['hidden_rate','user_reach','hidden_q_share'] for field in ['n','d'])
 assert actual==reference,(actual,reference)
-for ctl in ['liked','repeat']:
+for ctl in ['liked','repeat','liked_history']:
     path=str(OUT/('matches_'+ctl+'.parquet'))
     assert db.execute('SELECT count(*)=count(DISTINCT (uid,control_item)) FROM read_parquet(?)',[path]).fetchone()[0]
     assert db.execute('SELECT max(n)<=3 FROM (SELECT count(*) n FROM read_parquet(?) GROUP BY uid,item_id)',[path]).fetchone()[0]
@@ -107,7 +107,7 @@ lines=['# Скрытые любимчики · результаты исслед
  '', '## Что меняется после подбора','',
  '| Контроль | Кандидаты с контролем / все S | Контрольные пары | Возврат S | Возврат контроля¹ | Разница и 95% ДИ |',
  '|---|---:|---:|---:|---:|---:|']
-for group,label in (controls[0],controls[2]):
+for group,label in (controls[0],('liked_history','Регулярные с любым like в истории'),controls[2]):
     r=get('matching',control=group,metric='return')
     lines.append(f"| {label} | {number(r['matched'])} / {number(r['available_hidden'])} | {number(r['controls'])} | {pct(float(r['hidden_n'])/float(r['d']))} | {pct(float(r['weighted_control_n'])/float(r['d']))} | {pp(r['delta'])} [{pp(r['lo95'])}, {pp(r['hi95'])}] |")
 lines.extend(['','¹ Каждый кандидат получает суммарный вес контролей 1. Сравнение ограничено пользователями и стратами, где нашёлся контроль. Размеры, баланс признаков и сырые разницы доступны в [таблицах](results/).',
@@ -126,5 +126,20 @@ lines.extend(['','## Чувствительность и повторная пр
  'Правило позволяет составить список ранее услышанных треков, к которым слушатель систематически возвращался без явной реакции. Для продуктовой проверки можно ранжировать кандидатов внутри слушателя по вероятности будущего устойчивого возврата. Дизайн оценки модели описан в [методологии](README.md).',
  '', 'Журнал охватывает 10 000 пользователей выборки Yambda. Состояние библиотеки до первой записи, мотивы слушателя и показы рекомендаций неизвестны. Отсутствие будущего события считается нулём на фиксированном горизонте. Интервалы характеризуют вариативность по пользователям этой выборки.',
  '', 'Для воспроизведения H1 и H3 см. [KPI](results/kpi.csv), H2 и H5 — [валидацию](results/validation.csv), H4 — [сегменты](results/segments.csv). Каждая строка содержит версию и день отсечения. Три главных KPI дополнительно пересчитаны [отдельным SQL](reconcile.sql) непосредственно из чистых событий.',''])
+# Check the broader historical-like wording of the team brief against the
+# narrower latest-observed-like comparison used in the main analysis.
+broad_n,broad_return,strict_outside_medium=db.execute("""
+    SELECT count_if(regular AND NOT like0 AND last_dislike IS NULL AND last_undislike IS NULL),
+           count_if(regular AND NOT like0 AND last_dislike IS NULL AND last_undislike IS NULL AND fq>0),
+           count_if(hidden AND median_ratio_q<80)
+    FROM read_parquet(?) p JOIN read_parquet(?) v USING(uid,item_id)
+    WHERE p.active
+""",[str(OUT/'pair_features.parquet'),str(OUT/'validation_pairs.parquet')]).fetchone()
+like_match=get('matching',control='liked',metric='return')
+lines.extend(['## Какие выводы можно защищать','',
+ f"В ТЗ контроль задан через наблюдаемый like в истории. Для всех регулярных пар с таким like без dislike и undislike будущий возврат составляет {number(broad_return)} / {number(broad_n)} ({pct(broad_return/broad_n)}). Для более узкого контроля, где последняя однозначная реакция в канале like/unlike — like, он равен {pct(liked['rate'])}. В таблице подбора приведены оба определения.",
+ '',f"Подобрать лайкнутые треки того же пользователя удалось для {pct(int(like_match['matched'])/int(like_match['available_hidden']))} кандидатов. В этой части выборки кандидаты возвращались реже на {abs(100*float(like_match['delta'])):.2f} п. п. Сравнение с менее регулярными парами поддерживает связь регулярности с будущим возвратом. Утверждение о равенстве с лайкнутой группой выходит за пределы этих результатов.",
+ '',f"Три определения описывают разные сочетания признаков. У {number(strict_outside_medium)} строгих кандидатов медиана доли проигрывания среди Q ниже 80%, поэтому средний критерий их исключает. На дашборде эти три числа следует сравнивать как альтернативные правила. Складывать их или строить из них последовательную воронку некорректно.",
+ '', 'У всех сравнений единица наблюдения — пара слушателя и трека. Один и тот же трек у двух слушателей даёт две пары. В среднем по всей группе наблюдаемый возврат показывает прогностическую ценность регулярности. Субъективную симпатию пользователя, эффект рекомендации и пользу будущего плейлиста это исследование напрямую не измеряло.',''])
 (HERE/'REPORT.md').write_text('\n'.join(lines))
 print('Verified three KPI numerators and denominators; matched controls are unique. Report rendered.')
