@@ -1,0 +1,10 @@
+{
+  "config_version": "v1",
+  "origin_seconds": 0,
+  "primary_cutoff_day": 293,
+  "replication_cutoff_day": 286,
+  "history_days": 28,
+  "followup_days": 7,
+  "seed": 42,
+  "bootstrap_replicates": 1000
+}
