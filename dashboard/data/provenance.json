@@ -1,0 +1,14 @@
+{
+  "config_version": "v1",
+  "origin_seconds": 0,
+  "primary_cutoff_day": 293,
+  "replication_cutoff_day": 286,
+  "history_days": 28,
+  "followup_days": 7,
+  "seed": 42,
+  "bootstrap_replicates": 1000,
+  "source_run_id": "20261203T131732Z",
+  "revision": "4dcfdd370180347ac75f6ece07d76cac196e3da4",
+  "sha256": "b92f6c97277a554c8a7d6cfea900eca51639fd53a3e6c4fa58b82e35fd35804d",
+  "source_rows": 47790449
+}

@@ -1,2 +1,0 @@
-duckdb==2.0.1
-pyarrow==26.0.1

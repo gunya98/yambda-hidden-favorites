@@ -1,0 +1,11 @@
+config_version,cutoff_day,like_state,regular_pairs
+v1,293,ambiguous,694
+v1,293,liked,40205
+v1,293,removed,929
+v1,293,unknown,41051
+v1,293,unlike_only,181
+v1,286,ambiguous,685
+v1,286,liked,39841
+v1,286,removed,1004
+v1,286,unknown,39954
+v1,286,unlike_only,175
