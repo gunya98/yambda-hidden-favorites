@@ -21,14 +21,14 @@ a{color:var(--green)}summary{cursor:pointer;font-weight:650;margin-top:12px}.eye
 </style>
 </head>
 <body>
-<header><p class="eyebrow">Дататон Yambda</p><h1>Скрытые любимчики</h1><p>Как часто слушатели регулярно возвращаются к трекам без зарегистрированных реакций и что происходит в следующую неделю?</p></header>
+<header><p class="eyebrow">Дататон Yambda</p><h1>Скрытые любимчики</h1><p>Какие треки люди слушают снова и снова, хотя не ставят лайки и никак иначе не реагируют? И к каким из этих треков они возвращаются на следующей неделе?</p></header>
 <main>
 <div class="controls"><label>День отсечения <select id="cut"></select></label><span id="windows" class="muted"></span></div>
-<section aria-labelledby="scale"><h2 id="scale">Масштаб поведения</h2><p id="coverage" class="muted"></p><div class="cards" id="cards"></div><p>Q — прослушивание строго больше 50% трека. Активный пользователь набрал ≥20 Q в ≥7 суточных интервалах истории. Пара R набрала ≥5 Q в ≥3 интервалах с размахом ≥7 суток. Пара S входит в R и не имеет ни одной из четырёх реакций до отсечения.</p></section>
-<section aria-labelledby="return"><h2 id="return">Возврат за 7 суток</h2><div class="controls"><label>Исход <select id="outcome"><option value="return">Хотя бы одно Q</option><option value="sustained">Q в ≥2 разных сутках</option></select></label></div><div class="bars" id="returns"></div><div id="counts" class="table"></div><h3>Разница после подбора контроля</h3><div id="match" class="table"></div><p class="muted">Подбор внутри пользователя по квартилям исторической популярности трека. Для лайкнутых пар дополнительно учитывается частота Q. Интервалы разницы — 95%, бутстрэп по пользователям. Покрытие показывает, какой части пар S удалось подобрать контроль.</p></section>
+<section aria-labelledby="scale"><h2 id="scale">Сколько таких треков и слушателей</h2><p id="coverage" class="muted"></p><div class="cards" id="cards"></div><p>Q — прослушивание больше половины трека с положительной длительностью. Активный слушатель набрал минимум 20 Q на семи разных днях. Регулярная пара R — минимум пять Q на трёх разных днях с размахом от семи суток. В S входят регулярные пары, у которых до отсечения не было ни одной реакции.</p></section>
+<section aria-labelledby="return"><h2 id="return">Возврат за 7 суток</h2><div class="controls"><label>Исход <select id="outcome"><option value="return">Хотя бы одно Q</option><option value="sustained">Q в ≥2 разных сутках</option></select></label></div><div class="bars" id="returns"></div><div id="counts" class="table"></div><h3>Сравнение с подобранными треками</h3><div id="match" class="table"></div><p class="muted">Для сравнения подбирали треки того же слушателя из той же группы популярности. Для треков с лайком также учитывали частоту прослушиваний. Покрытие показывает, для какой доли пар S нашлось сравнение. 95%-е интервалы рассчитаны по повторным выборкам пользователей.</p></section>
 <section aria-labelledby="by"><h2 id="by">Доля S среди регулярных пар по срезам</h2><label>Срез <select id="segment"></select></label><div class="bars" id="segments"></div><div id="segmentsTable" class="table"></div><p class="muted">Это описательные сравнения. Пользователи могут попадать в несколько групп по популярности и источнику прослушиваний.</p></section>
-<section><h2>Проверка порогов</h2><p class="muted">Меняется один параметр, исход возврата во всех вариантах использует исходный Q. В варианте с дублями меняется только историческое окно признаков.</p><div id="sensitivity" class="table"></div></section>
-<section><h2>Пределы интерпретации</h2><p>Выборка flat/50m охватывает часть аудитории. Время относительное, исходное состояние библиотеки неизвестно. В журнале есть источник взаимодействия, но нет показов рекомендаций. Сравнения не измеряют причинный эффект, а отсутствие событий в окне означает только отсутствие наблюдаемого возврата за семь суток.</p></section>
+<section><h2>Проверка порогов</h2><p class="muted">В каждой строке меняется одно правило отбора. Возврат во всех строках считаем одинаково. Точные дубли убираем только из истории.</p><div id="sensitivity" class="table"></div></section>
+<section><h2>Чего не видно в данных</h2><p>Результаты относятся к выборке flat/50m. В журнале нет состояния библиотеки до начала наблюдения и показов рекомендаций. Если новых прослушиваний за семь суток нет, это говорит только об этой неделе.</p></section>
 <footer id="source"></footer>
 <noscript>Для переключения дней, исходов и срезов включите JavaScript.</noscript>
 </main>
@@ -45,8 +45,8 @@ const pct = value => Number.isFinite(value) ? perc.format(value) : "нет да�
 const ratio = (a,b) => +b ? +a / +b : NaN;
 const points = value => value === "" ? "нет данных" : (Number(value)*100).toFixed(2).replace(".",",") + " п. п.";
 const segments = {like_band:"Доля треков с лайком у пользователя",organic_band:"Доля органических Q пары",popularity_band:"Слушатели трека с Q"};
-const names = {hidden:"S · без реакций",liked_history:"Регулярные с like в истории",repeat:"2–4 Q без реакций"};
-const metricNames = {hidden_rate:"Доля S среди R",like0_rate:"Доля R без like в истории",user_reach:"Активные с хотя бы одной S",hidden_q_share:"Доля Q активных на парах S"};
+const names = {hidden:"S · без реакций",liked_history:"Регулярные с лайком в истории",repeat:"2–4 Q без реакций"};
+const metricNames = {hidden_rate:"Регулярные пары без реакций",like0_rate:"Регулярные пары без лайка",user_reach:"Активные с хотя бы одной парой S",hidden_q_share:"Доля прослушиваний на парах S"};
 const variantNames = {base:"Основное правило",q3_days3_span7:"Минимум 3 Q",q10_days3_span7:"Минимум 10 Q",q5_days2_span7:"Минимум 2 суток",q5_days5_span7:"Минимум 5 суток",q5_days3_span3:"Размах от 3 суток",q5_days3_span14:"Размах от 14 суток",no_observed_like:"Только отсутствие like",history_Q_ge80:"Q от 80% в истории",distinct_source_rows:"Точные дубли в истории удалены"};
 function node(tag,text){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el}
 function table(container,headers,rows){
@@ -72,7 +72,7 @@ $("source").textContent="Yandex Yambda / flat/50m · "+p.config_version+" · р�
 function render(){
  const cut=+$("cut").value, outcome=$("outcome").value, segment=$("segment").value;
  const rows = tableName => data[tableName].filter(r=>+r.cutoff_day===cut&&r.config_version===p.config_version);
- $("windows").textContent="Прослушивания ["+(cut-p.history_days)+", "+cut+"), возврат ["+cut+", "+(cut+p.followup_days)+"). Реакции — вся история до "+cut+".";
+ $("windows").textContent="История прослушиваний ["+(cut-p.history_days)+", "+cut+"), проверка возврата ["+cut+", "+(cut+p.followup_days)+"). Реакции проверяем до дня "+cut+".";
  const k=Object.fromEntries(rows("kpi").map(r=>[r.metric,r]));
  $("cards").replaceChildren(...Object.entries(metricNames).map(([id,label])=>{
   const r=k[id], card=node("div");card.className="card";card.dataset.metric=id;

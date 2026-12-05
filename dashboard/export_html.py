@@ -11,9 +11,9 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("output", type=Path)
 args = parser.parse_args()
 tables = {}
-for path in DATA.glob("*.csv"):
-    with path.open(newline="") as stream:
-        tables[path.stem] = list(csv.DictReader(stream))
+for name in ("kpi", "validation", "raw_effect", "matching", "segments", "sensitivity"):
+    with (DATA / f"{name}.csv").open(newline="") as stream:
+        tables[name] = list(csv.DictReader(stream))
 tables["provenance"] = json.loads((DATA / "provenance.json").read_text())
 tables["counts"] = json.loads((DATA / "data_quality.json").read_text())["counts"]
 payload = json.dumps(tables, ensure_ascii=False).replace("<", "\\u003c")
