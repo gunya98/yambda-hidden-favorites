@@ -1,0 +1,42 @@
+{
+  "source_run_id": "20261205T205328Z",
+  "data_counts": {
+    "raw": 47790449,
+    "clean": 47790449,
+    "quarantine": 0,
+    "users": 10000,
+    "items": 934057
+  },
+  "independent_kpi_by_cutoff": {
+    "293": {
+      "hidden_rate": {
+        "n": 40831,
+        "d": 83060
+      },
+      "user_reach": {
+        "n": 2886,
+        "d": 6509
+      },
+      "hidden_q_share": {
+        "n": 347312,
+        "d": 3573843
+      }
+    },
+    "286": {
+      "hidden_rate": {
+        "n": 39716,
+        "d": 81659
+      },
+      "user_reach": {
+        "n": 2808,
+        "d": 6316
+      },
+      "hidden_q_share": {
+        "n": 337208,
+        "d": 3475145
+      }
+    }
+  },
+  "dashboard_csv_exact_match": true,
+  "unique_controls_up_to_three": true
+}

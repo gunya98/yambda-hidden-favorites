@@ -1,10 +1,14 @@
-# Дашборд «Скрытые любимчики» (участник 3)
+# Дашборд «Скрытые любимчики»
 
-Источник: ветка `analysis/hidden-favorites`, коммит a352e46. Файлы `analysis/results/*.csv` и `reports/data_quality.json` скопированы в `data/`.
+Для аналитика музыкального сервиса и жюри. Дашборд показывает масштаб повторного прослушивания без реакций, сравнивает возврат за неделю и разбивает регулярные пары по выбранному срезу. Дни 293 и 286 переключают заранее рассчитанные таблицы одной версии. Числитель и знаменатель относятся к одному отсечению.
 
-Запуск: `pip install -r requirements.txt`, затем `streamlit run app.py`. Исходные данные и DuckDB не нужны.
+- **Без установки.** Скачайте `submission/dashboard.html` и откройте в браузере с JavaScript. Файл работает без сети.
+- **Streamlit.** Из корня репозитория запустите команды ниже. Для просмотра не требуются DuckDB и исходный Parquet.
 
-Фильтры: версия расчёта (день отсечения 293 или 286) и выбор среза на вкладке 4. Оба переключают готовые таблицы, пересчёта на лету нет.
-Обновить данные: заменить CSV в `data/` и перезапустить.
+```sh
+python3 -m venv .venv-dashboard
+.venv-dashboard/bin/python -m pip install -r dashboard/requirements.txt
+.venv-dashboard/bin/python -m streamlit run dashboard/app.py
+```
 
-Сверка перед сдачей с `analysis/REPORT.md`: hidden_rate 40 831 / 83 060 (49,16%), user_reach 2 886 / 6 509, hidden_q_share 347 312 / 3 573 843.
+Для обновления перенесите CSV и provenance из `analysis/results/` и отчёт качества из `reports/` согласно основному README. Основные показатели сверяются для обоих отсечений командой `python analysis/verify_submission.py`.
