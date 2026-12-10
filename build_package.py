@@ -85,8 +85,3 @@ field = OxmlElement('w:fldSimple')
 field.set(qn('w:instr'), 'PAGE')
 footer._p.append(field)
 document.save(root / 'Скрытые любимчики — рабочее ТЗ.docx')
-for number in range(1, 4):
-    marker = f'# {12 + number} '
-    start = next(position for position, line in enumerate(lines) if line.startswith(marker))
-    content = '\n'.join(lines[start:]).split('```text', 1)[1].split('```', 1)[0].strip()
-    (root / f'Промпт участника {number}.txt').write_text(content)
